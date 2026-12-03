@@ -22,8 +22,6 @@ const BillMasterShell = React.forwardRef(({
   dateFormatted = '',
   items = [],
   defaultItemDesc = 'தக்காளி பெட்டி',
-  padNumber = '54',
-  padNumberColor = '#164e1c',
   summarySection
 }, ref) => {
   const s = resolveBillSettings(settings);
@@ -207,45 +205,22 @@ const BillMasterShell = React.forwardRef(({
               )}
             </div>
 
-            {/* Row 2: Tagline with underline + எண் : 54 */}
+            {/* Row 2: Tagline with underline */}
             <div
               style={{
-                display: 'flex',
-                alignItems: 'baseline',
-                justifyContent: 'space-between',
-                gap: '8px',
-                marginTop: '2px'
+                marginTop: '2px',
+                borderBottom: `1.5px solid ${BRAND_GREEN}`,
+                paddingBottom: '2px',
+                fontSize: '11.5px',
+                fontWeight: 800,
+                color: '#0f172a',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                lineHeight: 1.2
               }}
             >
-              <div
-                style={{
-                  flex: 1,
-                  minWidth: 0,
-                  borderBottom: `1.5px solid ${BRAND_GREEN}`,
-                  paddingBottom: '2px',
-                  fontSize: '11.5px',
-                  fontWeight: 800,
-                  color: '#0f172a',
-                  whiteSpace: 'nowrap',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  lineHeight: 1.2
-                }}
-              >
-                {s.tagline}
-              </div>
-
-              <div
-                style={{
-                  flexShrink: 0,
-                  fontSize: '12.5px',
-                  fontWeight: 800,
-                  color: padNumberColor,
-                  lineHeight: 1.2
-                }}
-              >
-                எண் : {padNumber}
-              </div>
+              {s.tagline}
             </div>
 
             {/* Row 3: Address */}

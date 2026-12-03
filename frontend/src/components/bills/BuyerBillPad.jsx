@@ -167,8 +167,6 @@ const BuyerBillPad = React.forwardRef(({ bill, buyer, settings = {} }, ref) => {
       dateFormatted={dateFormatted}
       items={items}
       defaultItemDesc="தக்காளி பெட்டி"
-      padNumber="54"
-      padNumberColor="#164e1c"
       summarySection={summarySection}
     />
   );
