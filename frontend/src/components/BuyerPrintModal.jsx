@@ -184,7 +184,7 @@ const BuyerPrintModal = ({ isOpen, onClose, bill, buyer }) => {
           </div>
 
           {/* Printable Bill Area Container */}
-          <div className="buyer-modal-body p-4 sm:p-6 overflow-x-auto flex justify-center bg-slate-100/60">
+          <div className="buyer-modal-body p-3 sm:p-6 overflow-x-auto flex justify-start sm:justify-center bg-slate-100/60">
             {/* EXACT MASTER REFERENCE BUYER BILL PAD */}
             <BuyerBillPad ref={printAreaRef} bill={bill} buyer={buyer || bill?.buyerId} settings={settings} />
           </div>

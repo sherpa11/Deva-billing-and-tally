@@ -36,9 +36,12 @@ const BillMasterShell = React.forwardRef(({
       style={{
         position: 'relative',
         width: '138mm',
+        minWidth: '138mm',
         height: '195.4mm',
+        minHeight: '195.4mm',
         maxWidth: '138mm',
         maxHeight: '195.4mm',
+        flexShrink: 0,
         margin: '0 auto',
         padding: '5px',
         boxSizing: 'border-box',
@@ -426,12 +429,12 @@ const BillMasterShell = React.forwardRef(({
           >
             <div
               style={{
-                width: '14.5%',
+                width: '13.5%',
                 borderRight: `1.8px solid ${BRAND_GREEN}`,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '13.5px',
+                fontSize: '13px',
                 fontWeight: 800,
                 color: '#0f172a',
                 boxSizing: 'border-box'
@@ -441,12 +444,12 @@ const BillMasterShell = React.forwardRef(({
             </div>
             <div
               style={{
-                width: '49.5%',
+                width: '49.0%',
                 borderRight: `1.8px solid ${BRAND_GREEN}`,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '14px',
+                fontSize: '13.5px',
                 fontWeight: 800,
                 color: '#0f172a',
                 boxSizing: 'border-box'
@@ -456,14 +459,15 @@ const BillMasterShell = React.forwardRef(({
             </div>
             <div
               style={{
-                width: '13.5%',
+                width: '15.0%',
                 borderRight: `1.8px solid ${BRAND_GREEN}`,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '13.5px',
+                fontSize: '12px',
                 fontWeight: 800,
                 color: '#0f172a',
+                whiteSpace: 'nowrap',
                 boxSizing: 'border-box'
               }}
             >
@@ -476,7 +480,7 @@ const BillMasterShell = React.forwardRef(({
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '12.5px',
+                fontSize: '12px',
                 fontWeight: 800,
                 color: '#0f172a',
                 lineHeight: 1.15,
@@ -484,7 +488,7 @@ const BillMasterShell = React.forwardRef(({
               }}
             >
               <span>மொத்தம்</span>
-              <span style={{ fontSize: '11.5px', fontWeight: 700 }}>ரூ.</span>
+              <span style={{ fontSize: '11px', fontWeight: 700 }}>ரூ.</span>
             </div>
           </div>
 
@@ -508,9 +512,9 @@ const BillMasterShell = React.forwardRef(({
               }}
               aria-hidden="true"
             >
-              <div style={{ width: '14.5%', borderRight: `1.8px solid ${BRAND_GREEN}`, height: '100%', boxSizing: 'border-box' }} />
-              <div style={{ width: '49.5%', borderRight: `1.8px solid ${BRAND_GREEN}`, height: '100%', boxSizing: 'border-box' }} />
               <div style={{ width: '13.5%', borderRight: `1.8px solid ${BRAND_GREEN}`, height: '100%', boxSizing: 'border-box' }} />
+              <div style={{ width: '49.0%', borderRight: `1.8px solid ${BRAND_GREEN}`, height: '100%', boxSizing: 'border-box' }} />
+              <div style={{ width: '15.0%', borderRight: `1.8px solid ${BRAND_GREEN}`, height: '100%', boxSizing: 'border-box' }} />
               <div style={{ width: '22.5%', height: '100%', boxSizing: 'border-box' }} />
             </div>
 
@@ -542,7 +546,7 @@ const BillMasterShell = React.forwardRef(({
                     {/* Col 1: Rate (No ₹) */}
                     <div
                       style={{
-                        width: '14.5%',
+                        width: '13.5%',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -559,19 +563,19 @@ const BillMasterShell = React.forwardRef(({
                     {/* Col 2: Description */}
                     <div
                       style={{
-                        width: '49.5%',
+                        width: '49.0%',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'flex-start',
-                        paddingLeft: '12px',
-                        paddingRight: '8px',
+                        paddingLeft: '10px',
+                        paddingRight: '6px',
                         boxSizing: 'border-box',
                         overflow: 'hidden'
                       }}
                     >
                       <span
                         style={{
-                          fontSize: '14px',
+                          fontSize: '13.5px',
                           fontWeight: 700,
                           color: '#0f172a',
                           whiteSpace: 'nowrap',
@@ -587,7 +591,7 @@ const BillMasterShell = React.forwardRef(({
                     {/* Col 3: Quantity */}
                     <div
                       style={{
-                        width: '13.5%',
+                        width: '15.0%',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
