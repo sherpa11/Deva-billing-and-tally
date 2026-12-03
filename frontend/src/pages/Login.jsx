@@ -30,11 +30,6 @@ const Login = () => {
     }
   };
 
-  const handleQuickFill = (u, p) => {
-    setUsername(u);
-    setPassword(p);
-  };
-
   return (
     <div className="min-h-screen bg-surface-bg flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
@@ -120,27 +115,6 @@ const Login = () => {
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </form>
-
-          {/* Quick Preset Buttons */}
-          <div className="mt-6 pt-5 border-t border-surface-border text-center">
-            <p className="text-[11px] text-content-secondary mb-2 font-medium">Quick Credentials Fill:</p>
-            <div className="flex gap-2 justify-center">
-              <button
-                type="button"
-                onClick={() => handleQuickFill('admin', 'Admin@123')}
-                className="px-3 py-1 bg-surface-bg hover:bg-surface-hover text-content-main border border-surface-border rounded text-xs font-medium"
-              >
-                Admin
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickFill('accountant', 'Deva@123')}
-                className="px-3 py-1 bg-surface-bg hover:bg-surface-hover text-content-main border border-surface-border rounded text-xs font-medium"
-              >
-                Staff (Accountant)
-              </button>
-            </div>
-          </div>
         </div>
 
         {/* Footer */}

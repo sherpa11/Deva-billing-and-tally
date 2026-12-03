@@ -89,7 +89,7 @@ const BillMasterShell = React.forwardRef(({
           </span>
         </div>
 
-        {/* 2. BUSINESS HEADER (Logo + Store Name + Phones + Tagline + Pad No + Address) */}
+        {/* 2. BUSINESS HEADER (Logo Left | Centered Store Name, Tagline, Address | Phones Right) */}
         <div
           style={{
             display: 'flex',
@@ -99,7 +99,7 @@ const BillMasterShell = React.forwardRef(({
             flexShrink: 0
           }}
         >
-          {/* DEVA Logo Box */}
+          {/* DEVA Logo Box (Left) */}
           <div
             style={{
               width: '64px',
@@ -131,114 +131,122 @@ const BillMasterShell = React.forwardRef(({
             />
           </div>
 
-          {/* Business Details Column */}
-          <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
-            {/* Row 1: Store Name | Phones */}
+          {/* Centered Business Text Column (Available header area between Logo & Phones) */}
+          <div
+            style={{
+              flex: 1,
+              minWidth: 0,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              textAlign: 'center'
+            }}
+          >
+            <div
+              style={{
+                width: '100%',
+                fontSize: s.storeName.length > 16 ? '18px' : '22px',
+                fontWeight: 900,
+                color: '#0b2910',
+                lineHeight: 1.15,
+                letterSpacing: '-0.4px',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                textAlign: 'center'
+              }}
+            >
+              {s.storeName}
+            </div>
+
+            {s.tagline && (
+              <div
+                style={{
+                  marginTop: '2px',
+                  maxWidth: '100%',
+                  borderBottom: `1.5px solid ${BRAND_GREEN}`,
+                  padding: '0 8px 2px 8px',
+                  fontSize: '11.5px',
+                  fontWeight: 800,
+                  color: '#0f172a',
+                  whiteSpace: 'nowrap',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  lineHeight: 1.2,
+                  textAlign: 'center',
+                  boxSizing: 'border-box'
+                }}
+              >
+                {s.tagline}
+              </div>
+            )}
+
+            {s.address && (
+              <div
+                style={{
+                  marginTop: '3px',
+                  width: '100%',
+                  fontSize: '9.5px',
+                  fontWeight: 700,
+                  color: '#0f172a',
+                  lineHeight: 1.25,
+                  textAlign: 'center',
+                  wordBreak: 'break-word'
+                }}
+              >
+                {s.address}
+              </div>
+            )}
+          </div>
+
+          {/* Phone Numbers Block (Right) */}
+          {(s.phone1 || s.phone2) && (
             <div
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '6px'
+                gap: '6px',
+                flexShrink: 0,
+                alignSelf: 'flex-start',
+                marginTop: '4px',
+                paddingLeft: '8px',
+                borderLeft: '1.8px solid #0f172a'
               }}
             >
+              {/* Circular Green Phone Icon */}
               <div
                 style={{
-                  fontSize: s.storeName.length > 16 ? '18px' : '22px',
-                  fontWeight: 900,
-                  color: '#0b2910',
-                  lineHeight: 1.15,
-                  letterSpacing: '-0.4px',
-                  whiteSpace: 'nowrap',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  flex: 1,
-                  minWidth: 0
+                  width: '17px',
+                  height: '17px',
+                  borderRadius: '50%',
+                  backgroundColor: '#0b2910',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0
                 }}
               >
-                {s.storeName}
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+                  <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" />
+                </svg>
               </div>
 
-              {(s.phone1 || s.phone2) && (
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    flexShrink: 0,
-                    paddingLeft: '6px',
-                    borderLeft: '1.8px solid #0f172a'
-                  }}
-                >
-                  {/* Circular Green Phone Icon */}
-                  <div
-                    style={{
-                      width: '17px',
-                      height: '17px',
-                      borderRadius: '50%',
-                      backgroundColor: '#0b2910',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0
-                    }}
-                  >
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
-                      <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" />
-                    </svg>
-                  </div>
-
-                  <div
-                    style={{
-                      fontFamily: 'Inter, system-ui, sans-serif',
-                      fontSize: '12px',
-                      fontWeight: 800,
-                      color: '#0f172a',
-                      lineHeight: 1.18,
-                      textAlign: 'right'
-                    }}
-                  >
-                    {s.phone1 && <div>{s.phone1}</div>}
-                    {s.phone2 && <div>{s.phone2}</div>}
-                  </div>
-                </div>
-              )}
+              <div
+                style={{
+                  fontFamily: 'Inter, system-ui, sans-serif',
+                  fontSize: '12px',
+                  fontWeight: 800,
+                  color: '#0f172a',
+                  lineHeight: 1.18,
+                  textAlign: 'right'
+                }}
+              >
+                {s.phone1 && <div>{s.phone1}</div>}
+                {s.phone2 && <div>{s.phone2}</div>}
+              </div>
             </div>
-
-            {/* Row 2: Tagline with underline */}
-            <div
-              style={{
-                marginTop: '2px',
-                borderBottom: `1.5px solid ${BRAND_GREEN}`,
-                paddingBottom: '2px',
-                fontSize: '11.5px',
-                fontWeight: 800,
-                color: '#0f172a',
-                whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                lineHeight: 1.2
-              }}
-            >
-              {s.tagline}
-            </div>
-
-            {/* Row 3: Address */}
-            <div
-              style={{
-                marginTop: '2px',
-                fontSize: '10px',
-                fontWeight: 700,
-                color: '#0f172a',
-                lineHeight: 1.25,
-                whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis'
-              }}
-            >
-              {s.address}
-            </div>
-          </div>
+          )}
         </div>
 
         {/* 3. DECORATIVE LIGHT-GREEN CURVE BANNER & PROPRIETOR PILL */}
