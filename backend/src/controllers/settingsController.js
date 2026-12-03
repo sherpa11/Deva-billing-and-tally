@@ -1,15 +1,7 @@
 const Settings = require('../models/Settings');
 
-let cachedSettings = null;
-let cachedSettingsTime = 0;
-const SETTINGS_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
-
 exports.getSettings = async (req, res, next) => {
   try {
-    if (cachedSettings && Date.now() - cachedSettingsTime < SETTINGS_CACHE_TTL_MS) {
-      return res.json({ success: true, settings: cachedSettings });
-    }
-
     let settings = await Settings.findOne().lean();
     if (!settings) {
       settings = await Settings.create({
@@ -28,9 +20,7 @@ exports.getSettings = async (req, res, next) => {
       }
     }
 
-    cachedSettings = settings;
-    cachedSettingsTime = Date.now();
-
+    res.set('Cache-Control', 'no-store');
     res.json({ success: true, settings });
   } catch (error) {
     next(error);
@@ -39,9 +29,6 @@ exports.getSettings = async (req, res, next) => {
 
 exports.updateSettings = async (req, res, next) => {
   try {
-    cachedSettings = null; // Invalidate cache immediately
-    cachedSettingsTime = 0;
-
     let settings = await Settings.findOne();
     if (!settings) {
       settings = new Settings();
@@ -61,10 +48,10 @@ exports.updateSettings = async (req, res, next) => {
       supplierBillFormat
     } = req.body;
 
-    if (storeName !== undefined && storeName !== '') settings.storeName = String(storeName).trim();
+    if (storeName !== undefined && String(storeName).trim() !== '') settings.storeName = String(storeName).trim();
     if (tagline !== undefined) settings.tagline = String(tagline).trim();
-    if (proprietor !== undefined && proprietor !== '') settings.proprietor = String(proprietor).trim();
-    if (address !== undefined && address !== '') settings.address = String(address).trim();
+    if (proprietor !== undefined) settings.proprietor = String(proprietor).trim();
+    if (address !== undefined) settings.address = String(address).trim();
     
     if (Array.isArray(phones)) {
       settings.phones = phones.map(p => String(p).trim()).filter(Boolean);
@@ -81,9 +68,7 @@ exports.updateSettings = async (req, res, next) => {
 
     await settings.save();
 
-    cachedSettings = settings.toObject();
-    cachedSettingsTime = Date.now();
-
+    res.set('Cache-Control', 'no-store');
     res.json({
       success: true,
       message: 'நிறுவன அமைப்புகள் வெற்றிகரமாக சேமிக்கப்பட்டன (Settings updated successfully)',

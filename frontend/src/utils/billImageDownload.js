@@ -16,9 +16,11 @@ import { toBlob, toPng } from 'html-to-image';
 export async function downloadBillImage(billElement, options = {}) {
   const {
     filename = 'Deva_Bill_A5.png',
-    targetWidthPx = 723, // Exact master reference bill width (723px)
-    targetHeightPx = 1024, // Exact master reference bill height (1024px)
+    targetWidthPx = 522, // Exact 138mm bill width at 96dpi
+    targetHeightPx = 739, // Exact 195.4mm bill height at 96dpi
+    pixelRatio = 4, // 4x -> 2088x2956 ultra-crisp A5 PNG
     shareTitle = 'DEVA & CO Bill',
+    shareText = '',
     onStatusChange = () => {}
   } = options;
 
@@ -102,10 +104,10 @@ export async function downloadBillImage(billElement, options = {}) {
     // Measure height if not fixed
     const captureHeight = targetHeightPx || clone.offsetHeight || clone.scrollHeight || targetWidthPx;
 
-    // Generate high-resolution (3x) PNG blob with clean zero margins
+    // Generate high-resolution PNG blob with clean zero margins
     let blob = null;
     const captureOptions = {
-      pixelRatio: 3,
+      pixelRatio,
       width: targetWidthPx,
       height: captureHeight,
       backgroundColor: '#ffffff',
@@ -152,7 +154,7 @@ export async function downloadBillImage(billElement, options = {}) {
         await navigator.share({
           files: [file],
           title: shareTitle,
-          text: `${shareTitle} - தேவா & கோ`
+          text: shareText || shareTitle
         });
         shared = true;
         onStatusChange('Bill image ready to save or share!');

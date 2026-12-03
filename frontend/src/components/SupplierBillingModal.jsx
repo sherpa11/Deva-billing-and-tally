@@ -6,7 +6,7 @@ import { Plus, Trash2, Printer, Save, UserPlus } from 'lucide-react';
 
 const SupplierBillingModal = ({ isOpen, onClose, onBillSaved, initialDate, defaultSupplierId }) => {
   const { settings, fetchSettings } = useSettings();
-  const commissionRate = typeof settings?.defaultCommissionRate === 'number' ? settings.defaultCommissionRate : 10;
+  const commissionRate = Number(settings?.defaultCommissionRate ?? 10);
   const [suppliers, setSuppliers] = useState([]);
   const [selectedSupplierId, setSelectedSupplierId] = useState(defaultSupplierId || '');
   const [date, setDate] = useState(initialDate || new Date().toISOString().split('T')[0]);
@@ -459,7 +459,11 @@ const SupplierBillingModal = ({ isOpen, onClose, onBillSaved, initialDate, defau
                     setApplyDeductions(checked);
                     if (!checked) {
                       setDeductions({ commission: 0, gate: 0, coolie: 0, rent: 0, debit: 0 });
-    setApplyDeductions(false);
+                    } else if (grossTotal > 0) {
+                      setDeductions(prev => ({
+                        ...prev,
+                        commission: prev.commission > 0 ? prev.commission : Math.round(grossTotal * (commissionRate / 100))
+                      }));
                     }
                   }}
                   className="sr-only peer"

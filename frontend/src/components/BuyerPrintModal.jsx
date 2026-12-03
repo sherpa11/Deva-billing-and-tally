@@ -14,10 +14,10 @@ const BuyerPrintModal = ({ isOpen, onClose, bill, buyer }) => {
   const [statusMessage, setStatusMessage] = useState('');
 
   useEffect(() => {
-    if (isOpen && (!settings || Object.keys(settings).length === 0) && typeof fetchSettings === 'function') {
+    if (isOpen && typeof fetchSettings === 'function') {
       fetchSettings();
     }
-  }, [isOpen, settings]);
+  }, [isOpen]);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -73,9 +73,11 @@ const BuyerPrintModal = ({ isOpen, onClose, bill, buyer }) => {
 
     await downloadBillImage(printAreaRef.current, {
       filename,
-      targetWidthPx: 723, // Exact master template width
-      targetHeightPx: 1024, // Exact master template height
+      targetWidthPx: 522, // Exact 138mm A5 printable width at 96dpi
+      targetHeightPx: 739, // Exact 195.4mm A5 printable height at 96dpi
+      pixelRatio: 4, // 2088x2956 crisp PNG
       shareTitle: `Buyer Bill - ${safeBuyerName}`,
+      shareText: `Buyer Bill - ${safeBuyerName} (${settings?.storeName || 'தேவா & கோ'})`,
       onStatusChange: (msg) => {
         setStatusMessage(msg);
         if (msg) setTimeout(() => setStatusMessage(''), 4000);
