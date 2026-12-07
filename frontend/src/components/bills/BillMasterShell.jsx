@@ -17,11 +17,13 @@ const BillMasterShell = React.forwardRef(({
   id,
   className,
   settings = {},
+  billNumberLabel = '',
   partyName = '',
   partyPhone = '',
   dateFormatted = '',
   items = [],
   defaultItemDesc = 'தக்காளி பெட்டி',
+  padNumber = '54',
   summarySection
 }, ref) => {
   const s = resolveBillSettings(settings);
@@ -71,7 +73,7 @@ const BillMasterShell = React.forwardRef(({
           style={{
             width: '100%',
             textAlign: 'center',
-            paddingTop: '3px',
+            paddingTop: '2px',
             paddingBottom: '0px',
             lineHeight: 1.05,
             flexShrink: 0
@@ -80,8 +82,8 @@ const BillMasterShell = React.forwardRef(({
           <span
             style={{
               fontFamily: '"Noto Sans Tamil", "Mukta Malar", sans-serif',
-              fontSize: '14px',
-              fontWeight: 800,
+              fontSize: '13.5px',
+              fontWeight: 700,
               color: BRAND_GREEN
             }}
           >
@@ -89,21 +91,21 @@ const BillMasterShell = React.forwardRef(({
           </span>
         </div>
 
-        {/* 2. BUSINESS HEADER (Logo Left | Centered Store Name, Tagline, Address | Phones Right) */}
+        {/* 2. BUSINESS HEADER (Logo Left | Centered Store Name, Tagline, Address | Phones + எண் : 54 Right) */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            padding: '2px 9px 2px 9px',
+            padding: '1px 9px 2px 9px',
             flexShrink: 0
           }}
         >
           {/* DEVA Logo Box (Left) */}
           <div
             style={{
-              width: '64px',
-              height: '64px',
+              width: '62px',
+              height: '62px',
               flexShrink: 0,
               border: `1.8px solid ${BRAND_GREEN}`,
               borderRadius: '10px',
@@ -146,8 +148,8 @@ const BillMasterShell = React.forwardRef(({
             <div
               style={{
                 width: '100%',
-                fontSize: s.storeName.length > 16 ? '18px' : '22px',
-                fontWeight: 900,
+                fontSize: s.storeName.length > 16 ? '18px' : '23.5px',
+                fontWeight: 800,
                 color: '#0b2910',
                 lineHeight: 1.15,
                 letterSpacing: '-0.4px',
@@ -166,9 +168,9 @@ const BillMasterShell = React.forwardRef(({
                   marginTop: '2px',
                   maxWidth: '100%',
                   borderBottom: `1.5px solid ${BRAND_GREEN}`,
-                  padding: '0 8px 2px 8px',
-                  fontSize: '11.5px',
-                  fontWeight: 800,
+                  padding: '0 6px 2px 6px',
+                  fontSize: '12px',
+                  fontWeight: 700,
                   color: '#0f172a',
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
@@ -187,10 +189,11 @@ const BillMasterShell = React.forwardRef(({
                 style={{
                   marginTop: '3px',
                   width: '100%',
-                  fontSize: '9.5px',
-                  fontWeight: 700,
+                  fontSize: '10px',
+                  fontWeight: 600,
                   color: '#0f172a',
                   lineHeight: 1.25,
+                  letterSpacing: '-0.15px',
                   textAlign: 'center',
                   wordBreak: 'break-word'
                 }}
@@ -200,53 +203,73 @@ const BillMasterShell = React.forwardRef(({
             )}
           </div>
 
-          {/* Phone Numbers Block (Right) */}
-          {(s.phone1 || s.phone2) && (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                flexShrink: 0,
-                alignSelf: 'flex-start',
-                marginTop: '4px',
-                paddingLeft: '8px',
-                borderLeft: '1.8px solid #0f172a'
-              }}
-            >
-              {/* Circular Green Phone Icon */}
+          {/* Right Contact Column (Phones + எண் : 54) */}
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'flex-end',
+              justifyContent: 'center',
+              flexShrink: 0,
+              gap: '3px'
+            }}
+          >
+            {(s.phone1 || s.phone2) && (
               <div
                 style={{
-                  width: '17px',
-                  height: '17px',
-                  borderRadius: '50%',
-                  backgroundColor: '#0b2910',
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0
+                  gap: '5px',
+                  paddingLeft: '7px',
+                  borderLeft: '1.6px solid #0f172a'
                 }}
               >
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
-                  <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" />
-                </svg>
-              </div>
+                {/* Circular Green Phone Icon */}
+                <div
+                  style={{
+                    width: '16px',
+                    height: '16px',
+                    borderRadius: '50%',
+                    backgroundColor: '#0b2910',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0
+                  }}
+                >
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+                    <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" />
+                  </svg>
+                </div>
 
-              <div
-                style={{
-                  fontFamily: 'Inter, system-ui, sans-serif',
-                  fontSize: '12px',
-                  fontWeight: 800,
-                  color: '#0f172a',
-                  lineHeight: 1.18,
-                  textAlign: 'right'
-                }}
-              >
-                {s.phone1 && <div>{s.phone1}</div>}
-                {s.phone2 && <div>{s.phone2}</div>}
+                <div
+                  style={{
+                    fontFamily: 'Inter, system-ui, sans-serif',
+                    fontSize: '11.5px',
+                    fontWeight: 700,
+                    color: '#0f172a',
+                    lineHeight: 1.18,
+                    textAlign: 'right'
+                  }}
+                >
+                  {s.phone1 && <div>{s.phone1}</div>}
+                  {s.phone2 && <div>{s.phone2}</div>}
+                </div>
               </div>
+            )}
+
+            <div
+              style={{
+                fontSize: '12px',
+                fontWeight: 700,
+                color: '#0f172a',
+                lineHeight: 1.15,
+                textAlign: 'right'
+              }}
+            >
+              எண் : {padNumber}
             </div>
-          )}
+          </div>
         </div>
 
         {/* 3. DECORATIVE LIGHT-GREEN CURVE BANNER & PROPRIETOR PILL */}
@@ -303,52 +326,76 @@ const BillMasterShell = React.forwardRef(({
           )}
         </div>
 
-        {/* 4. PARTY NAME & DATE ROW (Strictly aligned on same row with generous spacing) */}
+        {/* 4. BILL NO, PARTY NAME & DATE ROW */}
         <div
           style={{
             display: 'flex',
-            alignItems: 'center',
+            alignItems: 'flex-end',
             justifyContent: 'space-between',
-            gap: '16px',
-            padding: '3px 12px 5px 12px',
+            gap: '14px',
+            padding: '2px 12px 5px 12px',
             flexShrink: 0
           }}
         >
-          {/* Left: திரு : Name */}
+          {/* Left: Bill No above திரு : Name */}
           <div
             style={{
               flex: 1,
               minWidth: 0,
               display: 'flex',
-              alignItems: 'center',
-              gap: '6px'
+              flexDirection: 'column',
+              gap: '2px'
             }}
           >
-            <span
+            {billNumberLabel && (
+              <div
+                style={{
+                  fontFamily: 'Inter, system-ui, sans-serif',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  color: BRAND_GREEN,
+                  lineHeight: 1.2,
+                  whiteSpace: 'nowrap'
+                }}
+              >
+                Bill No: {billNumberLabel}
+              </div>
+            )}
+
+            <div
               style={{
-                fontSize: '13.5px',
-                fontWeight: 800,
-                color: '#0f172a',
-                flexShrink: 0,
-                lineHeight: 1.25
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                minWidth: 0
               }}
             >
-              திரு :
-            </span>
-            <span
-              style={{
-                fontSize: '14.5px',
-                fontWeight: 700,
-                color: '#0f172a',
-                whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                lineHeight: 1.25,
-                letterSpacing: '-0.2px'
-              }}
-            >
-              {partyName}{partyPhone ? ` (${partyPhone})` : ''}
-            </span>
+              <span
+                style={{
+                  fontSize: '13.5px',
+                  fontWeight: 700,
+                  color: '#0f172a',
+                  flexShrink: 0,
+                  lineHeight: 1.25
+                }}
+              >
+                திரு :
+              </span>
+              <span
+                style={{
+                  fontSize: '14px',
+                  fontWeight: 700,
+                  color: '#0f172a',
+                  whiteSpace: 'nowrap',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  lineHeight: 1.25,
+                  letterSpacing: '-0.2px'
+                }}
+              >
+                {partyName}{partyPhone ? ` (${partyPhone})` : ''}
+              </span>
+            </div>
           </div>
 
           {/* Right: தேதி : Date */}
@@ -357,13 +404,13 @@ const BillMasterShell = React.forwardRef(({
               flexShrink: 0,
               display: 'flex',
               alignItems: 'center',
-              gap: '8px'
+              gap: '6px'
             }}
           >
             <span
               style={{
                 fontSize: '13.5px',
-                fontWeight: 800,
+                fontWeight: 700,
                 color: '#0f172a',
                 lineHeight: 1.25
               }}

@@ -54,6 +54,15 @@ export const formatBillRupees = (val, { zeroAsDash = false } = {}) => {
   return num.toLocaleString('en-IN');
 };
 
+export const resolveBillNumberLabel = (bill) => {
+  if (!bill) return '';
+  const raw = bill.billNumber ?? bill.lotNumber ?? bill.transactionNumber ?? '';
+  if (raw === '' || raw === null || raw === undefined) return '';
+  const str = String(raw).trim();
+  if (!str) return '';
+  return str.startsWith('#') ? str : `#${str}`;
+};
+
 export const resolveBillItems = (bill, defaultDescription = 'தக்காளி பெரிய பெட்டி') => {
   let items = Array.isArray(bill?.items) && bill.items.length > 0 ? bill.items : [];
   if (items.length === 0) {

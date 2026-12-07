@@ -3,7 +3,8 @@ import BillMasterShell from './BillMasterShell';
 import {
   formatBillDate,
   formatBillRupees,
-  resolveBillItems
+  resolveBillItems,
+  resolveBillNumberLabel
 } from './billUtils';
 
 const BRAND_GREEN = '#164e1c';
@@ -35,6 +36,7 @@ const SupplierBillPad = React.forwardRef(({ bill, supplier, settings = {} }, ref
     || '';
 
   const dateFormatted = formatBillDate(bill.transactionDate || bill.createdAt);
+  const billNumberLabel = resolveBillNumberLabel(bill);
   const items = resolveBillItems(bill, 'தக்காளி பெரிய பெட்டி');
 
   // Preserve underlying financial precision; display whole rupees without ₹ or paisa
@@ -371,6 +373,7 @@ const SupplierBillPad = React.forwardRef(({ bill, supplier, settings = {} }, ref
       id="supplier-printable-bill"
       className="supplier-bill-canvas"
       settings={settings}
+      billNumberLabel={billNumberLabel}
       partyName={supplierName}
       partyPhone={supplierPhone}
       dateFormatted={dateFormatted}
