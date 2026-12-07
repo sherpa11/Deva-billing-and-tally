@@ -67,9 +67,9 @@ const SupplierPrintModal = ({ isOpen, onClose, bill, supplier }) => {
 
     await downloadBillImage(printAreaRef.current, {
       filename,
-      targetWidthPx: 522, // Exact 138mm A5 printable width at 96dpi
-      targetHeightPx: 739, // Exact 195.4mm A5 printable height at 96dpi
-      pixelRatio: 4, // 2088x2956 crisp PNG
+      targetWidthPx: 544, // Exact 144mm A5 printable width at 96dpi
+      targetHeightPx: 771, // Exact 204mm A5 printable height at 96dpi
+      pixelRatio: 4, // 2176x3084 crisp PNG
       shareTitle: `Supplier Bill - ${safeSupplierName}`,
       shareText: `Supplier Bill - ${safeSupplierName} (${settings?.storeName || 'தேவா & கோ'})`,
       onStatusChange: (msg) => {
@@ -268,10 +268,12 @@ const SupplierPrintModal = ({ isOpen, onClose, bill, supplier }) => {
           #supplier-printable-bill {
             position: static !important;
             margin: auto !important;
-            width: 138mm !important;
-            height: 195.4mm !important;
-            max-width: 138mm !important;
-            max-height: 195.4mm !important;
+            width: 144mm !important;
+            min-width: 144mm !important;
+            height: 204mm !important;
+            min-height: 204mm !important;
+            max-width: 144mm !important;
+            max-height: 204mm !important;
             padding: 0 !important;
             border: none !important;
             border-radius: 0 !important;

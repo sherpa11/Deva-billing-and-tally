@@ -11,7 +11,7 @@ const WAVE_GREEN = '#e2f7c5';
  * Tamil 'உ' auspicious header, green borders, DEVA logo, aligned Name/Date row,
  * 4-column table (without ₹ or paisa), and footer note remain 100% consistent.
  *
- * Exact canvas dimensions: 138mm x 195.4mm (723:1024 A5 portrait printable ratio).
+ * Exact canvas dimensions: 144mm x 204mm (723:1024 A5 portrait ratio, fills 148x210mm A5 cleanly).
  */
 const BillMasterShell = React.forwardRef(({
   id,
@@ -35,15 +35,15 @@ const BillMasterShell = React.forwardRef(({
       className={className}
       style={{
         position: 'relative',
-        width: '138mm',
-        minWidth: '138mm',
-        height: '195.4mm',
-        minHeight: '195.4mm',
-        maxWidth: '138mm',
-        maxHeight: '195.4mm',
+        width: '144mm',
+        minWidth: '144mm',
+        height: '204mm',
+        minHeight: '204mm',
+        maxWidth: '144mm',
+        maxHeight: '204mm',
         flexShrink: 0,
         margin: '0 auto',
-        padding: '5px',
+        padding: 0,
         boxSizing: 'border-box',
         overflow: 'hidden',
         backgroundColor: '#ffffff',
@@ -53,7 +53,7 @@ const BillMasterShell = React.forwardRef(({
         printColorAdjust: 'exact'
       }}
     >
-      {/* Inner Green Rounded Frame (kept inside root so PNG export preserves borderRadius) */}
+      {/* Original Green Rounded Bill Border */}
       <div
         style={{
           width: '100%',
@@ -73,16 +73,16 @@ const BillMasterShell = React.forwardRef(({
           style={{
             width: '100%',
             textAlign: 'center',
-            paddingTop: '2px',
-            paddingBottom: '0px',
-            lineHeight: 1.05,
+            paddingTop: '4px',
+            paddingBottom: '1px',
+            lineHeight: 1.1,
             flexShrink: 0
           }}
         >
           <span
             style={{
               fontFamily: '"Noto Sans Tamil", "Mukta Malar", sans-serif',
-              fontSize: '13.5px',
+              fontSize: '14px',
               fontWeight: 700,
               color: BRAND_GREEN
             }}
@@ -97,15 +97,15 @@ const BillMasterShell = React.forwardRef(({
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            padding: '1px 9px 2px 9px',
+            padding: '2px 10px 3px 10px',
             flexShrink: 0
           }}
         >
           {/* DEVA Logo Box (Left) */}
           <div
             style={{
-              width: '62px',
-              height: '62px',
+              width: '64px',
+              height: '64px',
               flexShrink: 0,
               border: `1.8px solid ${BRAND_GREEN}`,
               borderRadius: '10px',
@@ -148,7 +148,7 @@ const BillMasterShell = React.forwardRef(({
             <div
               style={{
                 width: '100%',
-                fontSize: s.storeName.length > 16 ? '18px' : '23.5px',
+                fontSize: s.storeName.length > 16 ? '18px' : '24px',
                 fontWeight: 800,
                 color: '#0b2910',
                 lineHeight: 1.15,
@@ -168,8 +168,8 @@ const BillMasterShell = React.forwardRef(({
                   marginTop: '2px',
                   maxWidth: '100%',
                   borderBottom: `1.5px solid ${BRAND_GREEN}`,
-                  padding: '0 6px 2px 6px',
-                  fontSize: '12px',
+                  padding: '0 8px 2px 8px',
+                  fontSize: '12.5px',
                   fontWeight: 700,
                   color: '#0f172a',
                   whiteSpace: 'nowrap',
@@ -189,7 +189,7 @@ const BillMasterShell = React.forwardRef(({
                 style={{
                   marginTop: '3px',
                   width: '100%',
-                  fontSize: '10px',
+                  fontSize: '10.5px',
                   fontWeight: 600,
                   color: '#0f172a',
                   lineHeight: 1.25,

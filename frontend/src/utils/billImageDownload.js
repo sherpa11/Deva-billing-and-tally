@@ -16,9 +16,9 @@ import { toBlob, toPng } from 'html-to-image';
 export async function downloadBillImage(billElement, options = {}) {
   const {
     filename = 'Deva_Bill_A5.png',
-    targetWidthPx = 522, // Exact 138mm bill width at 96dpi
-    targetHeightPx = 739, // Exact 195.4mm bill height at 96dpi
-    pixelRatio = 4, // 4x -> 2088x2956 ultra-crisp A5 PNG
+    targetWidthPx = 544, // Exact 144mm bill width at 96dpi
+    targetHeightPx = 771, // Exact 204mm bill height at 96dpi
+    pixelRatio = 4, // 4x -> 2176x3084 ultra-crisp A5 PNG
     shareTitle = 'DEVA & CO Bill',
     shareText = '',
     onStatusChange = () => {}
