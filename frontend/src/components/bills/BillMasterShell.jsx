@@ -23,7 +23,6 @@ const BillMasterShell = React.forwardRef(({
   dateFormatted = '',
   items = [],
   defaultItemDesc = 'தக்காளி பெட்டி',
-  padNumber = '54',
   summarySection
 }, ref) => {
   const s = resolveBillSettings(settings);
@@ -90,7 +89,7 @@ const BillMasterShell = React.forwardRef(({
           </span>
         </div>
 
-        {/* 2. BUSINESS HEADER (Logo Left | Centered Store Name, Tagline, Address | Phones + எண் : 54 Right) */}
+        {/* 2. BUSINESS HEADER (Logo Left | Centered Store Name, Tagline, Address | Phones Right) */}
         <div
           style={{
             display: 'flex',
@@ -202,73 +201,52 @@ const BillMasterShell = React.forwardRef(({
             )}
           </div>
 
-          {/* Right Contact Column (Phones + எண் : 54) */}
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'flex-end',
-              justifyContent: 'center',
-              flexShrink: 0,
-              gap: '3px'
-            }}
-          >
-            {(s.phone1 || s.phone2) && (
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '5px',
-                  paddingLeft: '7px',
-                  borderLeft: '1.6px solid #0f172a'
-                }}
-              >
-                {/* Circular Green Phone Icon */}
-                <div
-                  style={{
-                    width: '16px',
-                    height: '16px',
-                    borderRadius: '50%',
-                    backgroundColor: '#0b2910',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0
-                  }}
-                >
-                  <svg width="9" height="9" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
-                    <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" />
-                  </svg>
-                </div>
-
-                <div
-                  style={{
-                    fontFamily: 'Inter, system-ui, sans-serif',
-                    fontSize: '11.5px',
-                    fontWeight: 700,
-                    color: '#0f172a',
-                    lineHeight: 1.18,
-                    textAlign: 'right'
-                  }}
-                >
-                  {s.phone1 && <div>{s.phone1}</div>}
-                  {s.phone2 && <div>{s.phone2}</div>}
-                </div>
-              </div>
-            )}
-
+          {/* Right Contact Column (Phones) */}
+          {(s.phone1 || s.phone2) && (
             <div
               style={{
-                fontSize: '12px',
-                fontWeight: 700,
-                color: '#0f172a',
-                lineHeight: 1.15,
-                textAlign: 'right'
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'flex-end',
+                flexShrink: 0,
+                paddingLeft: '7px',
+                borderLeft: '1.6px solid #0f172a',
+                gap: '5px'
               }}
             >
-              எண் : {padNumber}
+              {/* Circular Green Phone Icon */}
+              <div
+                style={{
+                  width: '16px',
+                  height: '16px',
+                  borderRadius: '50%',
+                  backgroundColor: '#0b2910',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0
+                }}
+              >
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+                  <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" />
+                </svg>
+              </div>
+
+              <div
+                style={{
+                  fontFamily: 'Inter, system-ui, sans-serif',
+                  fontSize: '11.5px',
+                  fontWeight: 700,
+                  color: '#0f172a',
+                  lineHeight: 1.25,
+                  textAlign: 'right'
+                }}
+              >
+                {s.phone1 && <div>{s.phone1}</div>}
+                {s.phone2 && <div>{s.phone2}</div>}
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* 3. DECORATIVE LIGHT-GREEN CURVE BANNER & PROPRIETOR PILL */}
