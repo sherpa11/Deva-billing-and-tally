@@ -101,9 +101,9 @@ const BuyerBillPad = React.forwardRef(({ bill, buyer, settings = {} }, ref) => {
   const summarySection = (
     <div
       style={{
-        margin: '5px 8px 0 8px',
-        border: `1.8px solid ${BRAND_GREEN}`,
-        borderRadius: '10px',
+        margin: '5px 4px 0 4px',
+        border: `1.5px solid ${BRAND_GREEN}`,
+        borderRadius: '8px',
         overflow: 'hidden',
         backgroundColor: '#ffffff'
       }}
@@ -123,12 +123,12 @@ const BuyerBillPad = React.forwardRef(({ bill, buyer, settings = {} }, ref) => {
           <div
             style={{
               width: '64.5%',
-              borderRight: `1.8px solid ${BRAND_GREEN}`,
+              borderRight: `1.5px solid ${BRAND_GREEN}`,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: row.labelFontSize || '13px',
-              fontWeight: 800,
+              fontWeight: 700,
               color: '#0f172a',
               padding: '0 8px',
               boxSizing: 'border-box'

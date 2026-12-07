@@ -64,9 +64,9 @@ const SupplierBillPad = React.forwardRef(({ bill, supplier, settings = {} }, ref
   const summarySection = (
     <div
       style={{
-        margin: '5px 8px 0 8px',
-        border: `1.8px solid ${BRAND_GREEN}`,
-        borderRadius: '10px',
+        margin: '5px 4px 0 4px',
+        border: `1.5px solid ${BRAND_GREEN}`,
+        borderRadius: '8px',
         overflow: 'hidden',
         backgroundColor: '#ffffff'
       }}
@@ -85,12 +85,12 @@ const SupplierBillPad = React.forwardRef(({ bill, supplier, settings = {} }, ref
           style={{
             width: '72.5%',
             backgroundColor: HIGHLIGHT_GREEN,
-            borderRight: `1.8px solid ${BRAND_GREEN}`,
+            borderRight: `1.5px solid ${BRAND_GREEN}`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             fontSize: '12.5px',
-            fontWeight: 800,
+            fontWeight: 700,
             color: '#0f172a',
             boxSizing: 'border-box'
           }}
@@ -121,14 +121,14 @@ const SupplierBillPad = React.forwardRef(({ bill, supplier, settings = {} }, ref
           display: 'flex',
           alignItems: 'stretch',
           height: '23px',
-          borderBottom: `1.2px solid ${BRAND_GREEN}`,
+          borderBottom: `1px solid ${BRAND_GREEN}`,
           boxSizing: 'border-box'
         }}
       >
         <div
           style={{
             width: '46%',
-            borderRight: `1.8px solid ${BRAND_GREEN}`,
+            borderRight: `1.5px solid ${BRAND_GREEN}`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -136,7 +136,7 @@ const SupplierBillPad = React.forwardRef(({ bill, supplier, settings = {} }, ref
             boxSizing: 'border-box'
           }}
         >
-          <span style={{ fontSize: '12px', fontWeight: 800, color: '#0f172a' }}>கமிஷன் :</span>
+          <span style={{ fontSize: '12px', fontWeight: 700, color: '#0f172a' }}>கமிஷன் :</span>
           <span style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '14.5px', fontWeight: 700, color: '#0f172a' }}>
             {formatBillRupees(comm, { zeroAsDash: true })}
           </span>
@@ -151,7 +151,7 @@ const SupplierBillPad = React.forwardRef(({ bill, supplier, settings = {} }, ref
             boxSizing: 'border-box'
           }}
         >
-          <span style={{ fontSize: '12px', fontWeight: 800, color: '#0f172a' }}>கேட் :</span>
+          <span style={{ fontSize: '12px', fontWeight: 700, color: '#0f172a' }}>கேட் :</span>
           <span style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '14.5px', fontWeight: 700, color: '#0f172a' }}>
             {formatBillRupees(gate, { zeroAsDash: true })}
           </span>
@@ -164,14 +164,14 @@ const SupplierBillPad = React.forwardRef(({ bill, supplier, settings = {} }, ref
           display: 'flex',
           alignItems: 'stretch',
           height: '23px',
-          borderBottom: `1.2px solid ${BRAND_GREEN}`,
+          borderBottom: `1px solid ${BRAND_GREEN}`,
           boxSizing: 'border-box'
         }}
       >
         <div
           style={{
             width: '46%',
-            borderRight: `1.8px solid ${BRAND_GREEN}`,
+            borderRight: `1.5px solid ${BRAND_GREEN}`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -179,7 +179,7 @@ const SupplierBillPad = React.forwardRef(({ bill, supplier, settings = {} }, ref
             boxSizing: 'border-box'
           }}
         >
-          <span style={{ fontSize: '12px', fontWeight: 800, color: '#0f172a' }}>கூலி :</span>
+          <span style={{ fontSize: '12px', fontWeight: 700, color: '#0f172a' }}>கூலி :</span>
           <span style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '14.5px', fontWeight: 700, color: '#0f172a' }}>
             {formatBillRupees(coolie, { zeroAsDash: true })}
           </span>
@@ -194,7 +194,7 @@ const SupplierBillPad = React.forwardRef(({ bill, supplier, settings = {} }, ref
             boxSizing: 'border-box'
           }}
         >
-          <span style={{ fontSize: '12px', fontWeight: 800, color: '#0f172a' }}>வாடகை :</span>
+          <span style={{ fontSize: '12px', fontWeight: 700, color: '#0f172a' }}>வாடகை :</span>
           <span style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '14.5px', fontWeight: 700, color: '#0f172a' }}>
             {formatBillRupees(rent, { zeroAsDash: true })}
           </span>
@@ -207,20 +207,20 @@ const SupplierBillPad = React.forwardRef(({ bill, supplier, settings = {} }, ref
           display: 'flex',
           alignItems: 'stretch',
           height: '23px',
-          borderBottom: `1.2px solid ${BRAND_GREEN}`,
+          borderBottom: `1px solid ${BRAND_GREEN}`,
           boxSizing: 'border-box'
         }}
       >
         <div
           style={{
             width: '72.5%',
-            borderRight: `1.8px solid ${BRAND_GREEN}`,
+            borderRight: `1.5px solid ${BRAND_GREEN}`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'flex-start',
             paddingLeft: '10px',
             fontSize: '12px',
-            fontWeight: 800,
+            fontWeight: 700,
             color: '#0f172a',
             boxSizing: 'border-box'
           }}
@@ -251,7 +251,7 @@ const SupplierBillPad = React.forwardRef(({ bill, supplier, settings = {} }, ref
           display: 'flex',
           alignItems: 'stretch',
           height: '27px',
-          borderBottom: `1.2px solid ${BRAND_GREEN}`,
+          borderBottom: `1px solid ${BRAND_GREEN}`,
           boxSizing: 'border-box'
         }}
       >
@@ -259,12 +259,12 @@ const SupplierBillPad = React.forwardRef(({ bill, supplier, settings = {} }, ref
           style={{
             width: '72.5%',
             backgroundColor: HIGHLIGHT_GREEN,
-            borderRight: `1.8px solid ${BRAND_GREEN}`,
+            borderRight: `1.5px solid ${BRAND_GREEN}`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             fontSize: '16px',
-            fontWeight: 800,
+            fontWeight: 700,
             color: '#0f172a',
             boxSizing: 'border-box'
           }}
@@ -302,12 +302,12 @@ const SupplierBillPad = React.forwardRef(({ bill, supplier, settings = {} }, ref
           style={{
             width: '26%',
             backgroundColor: HIGHLIGHT_GREEN,
-            borderRight: `1.2px solid ${BRAND_GREEN}`,
+            borderRight: `1px solid ${BRAND_GREEN}`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             fontSize: '12.5px',
-            fontWeight: 800,
+            fontWeight: 700,
             color: '#0f172a',
             boxSizing: 'border-box'
           }}
@@ -317,7 +317,7 @@ const SupplierBillPad = React.forwardRef(({ bill, supplier, settings = {} }, ref
         <div
           style={{
             width: '23%',
-            borderRight: `1.8px solid ${BRAND_GREEN}`,
+            borderRight: `1.5px solid ${BRAND_GREEN}`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'flex-end',
@@ -335,12 +335,12 @@ const SupplierBillPad = React.forwardRef(({ bill, supplier, settings = {} }, ref
           style={{
             width: '23.5%',
             backgroundColor: HIGHLIGHT_GREEN,
-            borderRight: `1.2px solid ${BRAND_GREEN}`,
+            borderRight: `1px solid ${BRAND_GREEN}`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             fontSize: '12.5px',
-            fontWeight: 800,
+            fontWeight: 700,
             color: '#0f172a',
             boxSizing: 'border-box'
           }}
