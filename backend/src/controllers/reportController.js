@@ -6,50 +6,57 @@ const Expense = require('../models/Expense');
 const Settings = require('../models/Settings');
 const User = require('../models/User');
 
+const IST_OFFSET_MS = 330 * 60 * 1000;
+
+const getISTDateKey = (d) => {
+  const dt = new Date(new Date(d).getTime() + IST_OFFSET_MS);
+  return dt.toISOString().slice(0, 10);
+};
+
+const parseISTDayStart = (dateStr) => new Date(`${dateStr}T00:00:00.000+05:30`);
+const parseISTDayEnd = (dateStr) => new Date(`${dateStr}T23:59:59.999+05:30`);
+
 exports.getDailyBusinessReport = async (req, res, next) => {
   try {
-    const { startDate, endDate } = req.query;
+    const { startDate, endDate, all } = req.query;
+    const isAllTime = all === 'true' || (!startDate && !endDate && all !== 'false');
 
-    const start = startDate ? new Date(startDate) : new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-    start.setHours(0, 0, 0, 0);
+    const txnFilter = { isVoid: false };
+    const billFilter = { isVoid: false };
+    const expFilter = { isVoid: false };
 
-    const end = endDate ? new Date(endDate) : new Date();
-    end.setHours(23, 59, 59, 999);
+    let resolvedStartKey = startDate || null;
+    let resolvedEndKey = endDate || null;
+
+    if (!isAllTime) {
+      const todayKey = getISTDateKey(Date.now());
+      resolvedStartKey = startDate || getISTDateKey(Date.now() - 7 * 24 * 60 * 60 * 1000);
+      resolvedEndKey = endDate || todayKey;
+
+      const start = parseISTDayStart(resolvedStartKey);
+      const end = parseISTDayEnd(resolvedEndKey);
+
+      txnFilter.transactionDate = { $gte: start, $lte: end };
+      billFilter.transactionDate = { $gte: start, $lte: end };
+      expFilter.date = { $gte: start, $lte: end };
+    }
 
     // Execute sales, purchases, and expenses concurrently in a single Promise.all batch
     const [sales, purchases, expenses] = await Promise.all([
-      Transaction.find({
-        transactionDate: { $gte: start, $lte: end },
-        isVoid: false
-      })
+      Transaction.find(txnFilter)
         .select('transactionDate type billAmount bigBoxes smallBoxes bigEquivalent amountPaid')
         .lean(),
 
-      SupplierBill.find({
-        transactionDate: { $gte: start, $lte: end },
-        isVoid: false
-      })
+      SupplierBill.find(billFilter)
         .select('transactionDate grossTotal items')
         .lean(),
 
-      Expense.find({
-        date: { $gte: start, $lte: end },
-        isVoid: false
-      })
+      Expense.find(expFilter)
         .select('date amount')
         .lean()
     ]);
 
-    // Group by Date YYYY-MM-DD (using local date formatting to prevent timezone shift)
     const dateMap = {};
-
-    const getDateKey = (d) => {
-      const dt = new Date(d);
-      const year = dt.getFullYear();
-      const month = String(dt.getMonth() + 1).padStart(2, '0');
-      const day = String(dt.getDate()).padStart(2, '0');
-      return `${year}-${month}-${day}`;
-    };
 
     const ensureDateKey = (key) => {
       if (!dateMap[key]) {
@@ -70,54 +77,63 @@ exports.getDailyBusinessReport = async (req, res, next) => {
       return dateMap[key];
     };
 
-    // Initialize days in range
-    let curr = new Date(start);
-    while (curr <= end || getDateKey(curr) <= getDateKey(end)) {
-      const key = getDateKey(curr);
-      ensureDateKey(key);
-      if (getDateKey(curr) === getDateKey(end)) break;
-      curr.setDate(curr.getDate() + 1);
+    // For single-day queries (e.g. Today), always show that day's row even if 0 activity yet
+    if (!isAllTime && resolvedStartKey && resolvedEndKey && resolvedStartKey === resolvedEndKey) {
+      ensureDateKey(resolvedStartKey);
     }
 
     purchases.forEach(p => {
-      const key = getDateKey(p.transactionDate);
+      if (!p.transactionDate) return;
+      const key = getISTDateKey(p.transactionDate);
       const row = ensureDateKey(key);
-      row.purchaseValue += p.grossTotal || 0;
-      if (p.items) {
+      row.purchaseValue += Number(p.grossTotal) || 0;
+      if (Array.isArray(p.items)) {
         p.items.forEach(it => {
-          row.inwardBigBoxes += it.bigBoxes || 0;
-          row.inwardSmallBoxes += it.smallBoxes || 0;
-          row.inwardBigEqv += it.bigEquivalent || (it.quantity || 0);
+          row.inwardBigBoxes += Number(it.bigBoxes) || 0;
+          row.inwardSmallBoxes += Number(it.smallBoxes) || 0;
+          row.inwardBigEqv += Number(it.bigEquivalent) || Number(it.quantity) || 0;
         });
       }
     });
 
     sales.forEach(s => {
-      const key = getDateKey(s.transactionDate);
+      if (!s.transactionDate) return;
+      const key = getISTDateKey(s.transactionDate);
       const row = ensureDateKey(key);
       if (s.type === 'SALE') {
-        row.salesValue += s.billAmount || 0;
-        row.salesBigBoxes += s.bigBoxes || 0;
-        row.salesSmallBoxes += s.smallBoxes || 0;
-        row.salesBigEqv += s.bigEquivalent || 0;
-        row.collections += s.amountPaid || 0;
+        row.salesValue += Number(s.billAmount) || 0;
+        row.salesBigBoxes += Number(s.bigBoxes) || 0;
+        row.salesSmallBoxes += Number(s.smallBoxes) || 0;
+        row.salesBigEqv += Number(s.bigEquivalent) || 0;
+        row.collections += Number(s.amountPaid) || 0;
       } else if (s.type === 'PAYMENT') {
-        row.collections += s.amountPaid || 0;
+        row.collections += Number(s.amountPaid) || 0;
       }
     });
 
     expenses.forEach(e => {
-      const key = getDateKey(e.date);
+      if (!e.date) return;
+      const key = getISTDateKey(e.date);
       const row = ensureDateKey(key);
-      row.expenses += e.amount || 0;
+      row.expenses += Number(e.amount) || 0;
     });
 
-    const reportRows = Object.values(dateMap).sort((a, b) => b.date.localeCompare(a.date));
+    const reportRows = Object.values(dateMap)
+      .map(row => ({
+        ...row,
+        inwardBigEqv: Math.round((row.inwardBigEqv + Number.EPSILON) * 10) / 10,
+        salesBigEqv: Math.round((row.salesBigEqv + Number.EPSILON) * 10) / 10,
+        purchaseValue: Math.round(row.purchaseValue * 100) / 100,
+        salesValue: Math.round(row.salesValue * 100) / 100,
+        collections: Math.round(row.collections * 100) / 100,
+        expenses: Math.round(row.expenses * 100) / 100
+      }))
+      .sort((a, b) => a.date.localeCompare(b.date));
 
     res.json({
       success: true,
-      startDate: getDateKey(start),
-      endDate: getDateKey(end),
+      startDate: resolvedStartKey || (reportRows[0]?.date ?? null),
+      endDate: resolvedEndKey || (reportRows[reportRows.length - 1]?.date ?? null),
       report: reportRows
     });
   } catch (error) {
@@ -127,29 +143,35 @@ exports.getDailyBusinessReport = async (req, res, next) => {
 
 exports.getAgingReport = async (req, res, next) => {
   try {
-    const buyers = await Buyer.find({ isActive: true, currentBalance: { $gt: 0 } })
+    const buyers = await Buyer.find({ isActive: { $ne: false } })
       .select('name phone buyerCode currentBalance createdAt')
-      .sort({ currentBalance: -1 })
+      .sort({ name: 1 })
       .lean();
 
-    const buyerIds = buyers.map(b => b._id);
-    
-    // Batch lookup all last active transaction dates in a single aggregation pipeline
-    const lastTxns = await Transaction.aggregate([
-      { $match: { buyerId: { $in: buyerIds }, isVoid: false } },
-      { $sort: { transactionDate: -1, createdAt: -1 } },
-      { $group: { _id: '$buyerId', lastDate: { $first: '$transactionDate' } } }
-    ]);
+    const dueBuyers = buyers.filter(b => (Number(b.currentBalance) || 0) > 0);
+    const dueBuyerIds = dueBuyers.map(b => b._id);
+
+    // Batch lookup last active transaction dates only for buyers with due balance
+    const lastTxns = dueBuyerIds.length > 0
+      ? await Transaction.aggregate([
+          { $match: { buyerId: { $in: dueBuyerIds }, isVoid: false } },
+          { $sort: { transactionDate: -1, createdAt: -1 } },
+          { $group: { _id: '$buyerId', lastDate: { $first: '$transactionDate' } } }
+        ])
+      : [];
 
     const lastDateMap = new Map();
     lastTxns.forEach(t => {
       lastDateMap.set(t._id.toString(), t.lastDate);
     });
 
-    const now = new Date();
+    const now = Date.now();
     const result = buyers.map(buyer => {
+      const balance = Math.round((Number(buyer.currentBalance) || 0) * 100) / 100;
       const lastDate = lastDateMap.get(buyer._id.toString()) || buyer.createdAt;
-      const diffDays = Math.floor((now - new Date(lastDate)) / (1000 * 60 * 60 * 24));
+      const diffDays = balance > 0 && lastDate
+        ? Math.max(0, Math.floor((now - new Date(lastDate).getTime()) / (1000 * 60 * 60 * 24)))
+        : 0;
 
       let bucket = '0-7 DAYS';
       if (diffDays > 30) bucket = '30+ DAYS';
@@ -161,19 +183,27 @@ exports.getAgingReport = async (req, res, next) => {
         name: buyer.name,
         phone: buyer.phone,
         code: buyer.buyerCode,
-        balance: buyer.currentBalance,
+        balance,
         lastTransactionDate: lastDate,
         daysIdle: diffDays,
         bucket
       };
     });
 
+    const dueRows = result.filter(r => r.balance > 0);
+    const totalOutstanding = Math.round(dueRows.reduce((s, r) => s + r.balance, 0) * 100) / 100;
+    const totalNetBalance = Math.round(result.reduce((s, r) => s + r.balance, 0) * 100) / 100;
+
     const summary = {
-      under7Days: result.filter(r => r.bucket === '0-7 DAYS').reduce((s, r) => s + r.balance, 0),
-      days8to15: result.filter(r => r.bucket === '8-15 DAYS').reduce((s, r) => s + r.balance, 0),
-      days16to30: result.filter(r => r.bucket === '16-30 DAYS').reduce((s, r) => s + r.balance, 0),
-      over30Days: result.filter(r => r.bucket === '30+ DAYS').reduce((s, r) => s + r.balance, 0),
-      totalOutstanding: result.reduce((s, r) => s + r.balance, 0)
+      under7Days: dueRows.filter(r => r.bucket === '0-7 DAYS').reduce((s, r) => s + r.balance, 0),
+      days8to15: dueRows.filter(r => r.bucket === '8-15 DAYS').reduce((s, r) => s + r.balance, 0),
+      days16to30: dueRows.filter(r => r.bucket === '16-30 DAYS').reduce((s, r) => s + r.balance, 0),
+      over30Days: dueRows.filter(r => r.bucket === '30+ DAYS').reduce((s, r) => s + r.balance, 0),
+      totalOutstanding,
+      totalNetBalance,
+      totalBuyers: result.length,
+      dueBuyersCount: dueRows.length,
+      settledBuyersCount: result.length - dueRows.length
     };
 
     res.json({

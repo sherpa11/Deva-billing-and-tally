@@ -150,7 +150,7 @@ const MainLayout = () => {
           {/* 6. Reports (Instant Keep-Alive) */}
           {isAdmin && visitedTabs.has('reports') && (
             <div style={{ display: activeTab === 'reports' ? 'block' : 'none' }}>
-              <Reports />
+              <Reports isActive={activeTab === 'reports'} />
             </div>
           )}
 
