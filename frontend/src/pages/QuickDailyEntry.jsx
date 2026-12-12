@@ -645,16 +645,16 @@ const QuickDailyEntry = ({
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-[10.5px] font-black uppercase tracking-wider text-slate-600">
-                  <th className="py-2.5 px-2.5 text-center w-9">#</th>
-                  <th className="py-2.5 px-3 min-w-[230px]">Customer</th>
-                  <th className="py-2.5 px-3 text-right w-28">Old Balance</th>
-                  <th className="py-2.5 px-2 text-center w-32">Boxes (Big / +S)</th>
-                  <th className="py-2.5 px-2 text-left w-36">Item / Note</th>
-                  <th className="py-2.5 px-2 text-center w-24">Rate (₹)</th>
-                  <th className="py-2.5 px-3 text-right w-28">Bill Amount</th>
-                  <th className="py-2.5 px-2 text-right w-28">Paid Now (₹)</th>
-                  <th className="py-2.5 px-3 text-right w-32">New Balance</th>
-                  <th className="py-2.5 px-2 text-center w-10"></th>
+                  <th className="py-2.5 px-2 text-center w-8">#</th>
+                  <th className="py-2.5 px-2 min-w-[205px] w-[225px]">Customer</th>
+                  <th className="py-2.5 px-2 text-right w-[104px]">Old Balance</th>
+                  <th className="py-2.5 px-2 text-center w-[110px]">Boxes</th>
+                  <th className="py-2.5 px-2 text-left min-w-[110px] w-[125px]">Item / Note</th>
+                  <th className="py-2.5 px-2 text-right w-[84px]">Rate (₹)</th>
+                  <th className="py-2.5 px-2 text-right w-[94px]">Bill Amt</th>
+                  <th className="py-2.5 px-2 text-right w-[96px]">Paid Now (₹)</th>
+                  <th className="py-2.5 px-2 text-right w-[110px]">New Balance</th>
+                  <th className="py-2.5 px-1.5 text-center w-8"></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-xs">
@@ -679,12 +679,12 @@ const QuickDailyEntry = ({
                           : 'hover:bg-slate-50/40'
                       }`}
                     >
-                      <td className="py-2.5 px-2.5 text-center font-mono text-xs font-bold text-slate-400">
+                      <td className="py-2 px-2 text-center font-mono text-xs font-bold text-slate-400">
                         {idx + 1}
                       </td>
 
                       {/* Customer */}
-                      <td className="py-2 px-3 align-top">
+                      <td className="py-2 px-2 align-top">
                         <SearchableBuyerSelect
                           buyers={buyers}
                           compact
@@ -705,7 +705,7 @@ const QuickDailyEntry = ({
                       </td>
 
                       {/* Old Balance */}
-                      <td className="py-2 px-3 text-right align-middle">
+                      <td className="py-2 px-2 text-right align-middle">
                         {item.buyer ? (
                           <span className={`inline-block font-mono font-bold text-[11px] px-2 py-0.5 rounded-lg border whitespace-nowrap ${oldBadge.className}`}>
                             {oldBadge.text}
@@ -726,7 +726,7 @@ const QuickDailyEntry = ({
                             placeholder="Big"
                             value={row.bigBoxes}
                             onChange={(e) => handleBillRowChange(row.id, 'bigBoxes', e.target.value)}
-                            className="w-full h-9 px-2 text-center font-mono font-black text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest-600"
+                            className="w-full min-w-[54px] h-9 px-1.5 text-center font-mono font-black text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest-600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                             aria-label={`Bill Row ${idx + 1} Big Boxes`}
                           />
                           <button
@@ -753,7 +753,7 @@ const QuickDailyEntry = ({
                               placeholder="Small"
                               value={row.smallBoxes}
                               onChange={(e) => handleBillRowChange(row.id, 'smallBoxes', e.target.value)}
-                              className="w-full h-7 px-2 text-center font-mono font-bold text-[11px] text-slate-700 bg-slate-50 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-forest-600"
+                              className="w-full min-w-[48px] h-7 px-1.5 text-center font-mono font-bold text-[11px] text-slate-700 bg-slate-50 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-forest-600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                               aria-label={`Bill Row ${idx + 1} Small Boxes`}
                             />
                             {item.bigEquivalent > 0 && (
@@ -772,7 +772,7 @@ const QuickDailyEntry = ({
                           placeholder="தக்காளி பெட்டி"
                           value={row.description}
                           onChange={(e) => handleBillRowChange(row.id, 'description', e.target.value)}
-                          className="w-full h-9 px-2 text-xs text-slate-800 bg-white border border-slate-300 rounded-lg font-tamil focus:outline-none focus:ring-2 focus:ring-forest-600"
+                          className="w-full min-w-[105px] h-9 px-2 text-xs text-slate-800 bg-white border border-slate-300 rounded-lg font-tamil focus:outline-none focus:ring-2 focus:ring-forest-600"
                           aria-label={`Bill Row ${idx + 1} Description`}
                         />
                       </td>
@@ -789,13 +789,13 @@ const QuickDailyEntry = ({
                           onChange={(e) =>
                             handleBillRowChange(row.id, 'ratePerBigBox', e.target.value.replace(/[^0-9.]/g, ''))
                           }
-                          className="w-full h-9 px-2 text-right font-mono font-bold text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest-600"
+                          className="w-full min-w-[70px] h-9 px-2 text-right font-mono font-bold text-xs text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest-600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                           aria-label={`Bill Row ${idx + 1} Rate`}
                         />
                       </td>
 
                       {/* Today's Bill Amount */}
-                      <td className="py-2 px-3 text-right align-middle font-mono font-black text-sm text-slate-900 whitespace-nowrap">
+                      <td className="py-2 px-2 text-right align-middle font-mono font-black text-sm text-slate-900 whitespace-nowrap">
                         {item.todayBill > 0 ? `₹${formatINR(item.todayBill)}` : '—'}
                       </td>
 
@@ -817,13 +817,13 @@ const QuickDailyEntry = ({
                               handleAddBillRows(1, true);
                             }
                           }}
-                          className="w-full h-9 px-2 text-right font-mono font-black text-xs text-emerald-700 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                          className="w-full min-w-[78px] h-9 px-2 text-right font-mono font-black text-xs text-emerald-700 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                           aria-label={`Bill Row ${idx + 1} Cash Paid`}
                         />
                       </td>
 
                       {/* New Balance */}
-                      <td className="py-2 px-3 text-right align-middle">
+                      <td className="py-2 px-2 text-right align-middle">
                         {item.buyer && item.hasAnyValues ? (
                           <span className={`inline-block font-mono font-black text-[11px] px-2 py-0.5 rounded-lg border whitespace-nowrap ${newBadge.className}`}>
                             {newBadge.text}
@@ -834,7 +834,7 @@ const QuickDailyEntry = ({
                       </td>
 
                       {/* Remove */}
-                      <td className="py-2 px-2 text-center align-middle">
+                      <td className="py-2 px-1.5 text-center align-middle">
                         <button
                           type="button"
                           tabIndex={-1}
@@ -851,18 +851,18 @@ const QuickDailyEntry = ({
               </tbody>
               <tfoot>
                 <tr className="bg-slate-50 border-t border-slate-200 text-xs font-black text-slate-900">
-                  <td className="py-3 px-2.5 text-center">#</td>
-                  <td colSpan={2} className="py-3 px-3 uppercase tracking-wider">
+                  <td className="py-3 px-2 text-center">#</td>
+                  <td colSpan={2} className="py-3 px-2 uppercase tracking-wider">
                     Bill Totals ({readyBills.length} ready)
                   </td>
-                  <td className="py-3 px-2 text-center font-mono text-forest-700">
+                  <td className="py-3 px-2 text-center font-mono text-forest-700 whitespace-nowrap">
                     {summary.totalBigEquivalent} Big Eq
                   </td>
                   <td colSpan={2}></td>
-                  <td className="py-3 px-3 text-right font-mono text-sm text-slate-900">
+                  <td className="py-3 px-2 text-right font-mono text-sm text-slate-900 whitespace-nowrap">
                     ₹{formatINR(summary.totalBillAmount)}
                   </td>
-                  <td className="py-3 px-2 text-right font-mono text-sm text-emerald-700">
+                  <td className="py-3 px-2 text-right font-mono text-sm text-emerald-700 whitespace-nowrap">
                     ₹{formatINR(summary.totalBillPaid)}
                   </td>
                   <td colSpan={2}></td>
@@ -1019,15 +1019,15 @@ const QuickDailyEntry = ({
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-[10.5px] font-black uppercase tracking-wider text-slate-600">
-                  <th className="py-2.5 px-2.5 text-center w-9">#</th>
-                  <th className="py-2.5 px-3 min-w-[230px]">Customer</th>
-                  <th className="py-2.5 px-3 text-right w-32">Current Balance</th>
-                  <th className="py-2.5 px-2 text-center w-36">Payment Date</th>
-                  <th className="py-2.5 px-2 text-center w-32">Payment Mode</th>
-                  <th className="py-2.5 px-2 text-right w-36">Amount Paid (₹)</th>
-                  <th className="py-2.5 px-3 text-right w-32">New Balance</th>
-                  <th className="py-2.5 px-2 text-left min-w-[160px]">Remarks</th>
-                  <th className="py-2.5 px-2 text-center w-10"></th>
+                  <th className="py-2.5 px-2 text-center w-8">#</th>
+                  <th className="py-2.5 px-2 min-w-[210px] w-[230px]">Customer</th>
+                  <th className="py-2.5 px-2 text-right w-[108px]">Current Bal</th>
+                  <th className="py-2.5 px-2 text-center w-[132px]">Payment Date</th>
+                  <th className="py-2.5 px-2 text-center w-[108px]">Mode</th>
+                  <th className="py-2.5 px-2 text-right w-[116px]">Amount Paid (₹)</th>
+                  <th className="py-2.5 px-2 text-right w-[112px]">New Balance</th>
+                  <th className="py-2.5 px-2 text-left min-w-[140px]">Remarks</th>
+                  <th className="py-2.5 px-1.5 text-center w-8"></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-xs">
@@ -1051,12 +1051,12 @@ const QuickDailyEntry = ({
                           : 'hover:bg-slate-50/40'
                       }`}
                     >
-                      <td className="py-2.5 px-2.5 text-center font-mono text-xs font-bold text-slate-400">
+                      <td className="py-2 px-2 text-center font-mono text-xs font-bold text-slate-400">
                         {idx + 1}
                       </td>
 
                       {/* Customer */}
-                      <td className="py-2 px-3 align-top">
+                      <td className="py-2 px-2 align-top">
                         <SearchableBuyerSelect
                           buyers={buyers}
                           compact
@@ -1072,7 +1072,7 @@ const QuickDailyEntry = ({
                       </td>
 
                       {/* Current Balance */}
-                      <td className="py-2 px-3 text-right align-middle">
+                      <td className="py-2 px-2 text-right align-middle">
                         {item.buyer ? (
                           <span className={`inline-block font-mono font-bold text-[11px] px-2 py-0.5 rounded-lg border whitespace-nowrap ${oldBadge.className}`}>
                             {oldBadge.text}
@@ -1088,7 +1088,7 @@ const QuickDailyEntry = ({
                           type="date"
                           value={row.paymentDate}
                           onChange={(e) => handlePaymentRowChange(row.id, 'paymentDate', e.target.value)}
-                          className="w-full h-9 px-2 text-xs font-mono font-semibold text-slate-800 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-600"
+                          className="w-full min-w-[122px] h-9 px-2 text-xs font-mono font-semibold text-slate-800 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-600"
                           aria-label={`Payment Row ${idx + 1} Date`}
                         />
                       </td>
@@ -1098,11 +1098,11 @@ const QuickDailyEntry = ({
                         <select
                           value={row.paymentMode}
                           onChange={(e) => handlePaymentRowChange(row.id, 'paymentMode', e.target.value)}
-                          className="w-full h-9 px-2 text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-600"
+                          className="w-full min-w-[96px] h-9 px-2 text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-600"
                           aria-label={`Payment Row ${idx + 1} Mode`}
                         >
                           <option value="CASH">Cash</option>
-                          <option value="GPAY">UPI / GPay</option>
+                          <option value="GPAY">GPay / UPI</option>
                           <option value="BANK">Bank</option>
                         </select>
                       </td>
@@ -1119,13 +1119,13 @@ const QuickDailyEntry = ({
                           onChange={(e) =>
                             handlePaymentRowChange(row.id, 'amountPaid', e.target.value.replace(/[^0-9.]/g, ''))
                           }
-                          className="w-full h-9 px-2.5 text-right font-mono font-black text-sm text-emerald-700 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                          className="w-full min-w-[100px] h-9 px-2.5 text-right font-mono font-black text-sm text-emerald-700 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                           aria-label={`Payment Row ${idx + 1} Amount`}
                         />
                       </td>
 
                       {/* New Balance */}
-                      <td className="py-2 px-3 text-right align-middle">
+                      <td className="py-2 px-2 text-right align-middle">
                         {item.buyer && item.amountPaid > 0 ? (
                           <span className={`inline-block font-mono font-black text-[11px] px-2 py-0.5 rounded-lg border whitespace-nowrap ${newBadge.className}`}>
                             {newBadge.text}
@@ -1148,13 +1148,13 @@ const QuickDailyEntry = ({
                               handleAddPaymentRows(1, true);
                             }
                           }}
-                          className="w-full h-9 px-2.5 text-xs text-slate-800 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-600"
+                          className="w-full min-w-[130px] h-9 px-2.5 text-xs text-slate-800 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-600"
                           aria-label={`Payment Row ${idx + 1} Remarks`}
                         />
                       </td>
 
                       {/* Remove */}
-                      <td className="py-2 px-2 text-center align-middle">
+                      <td className="py-2 px-1.5 text-center align-middle">
                         <button
                           type="button"
                           tabIndex={-1}
@@ -1171,11 +1171,11 @@ const QuickDailyEntry = ({
               </tbody>
               <tfoot>
                 <tr className="bg-slate-50 border-t border-slate-200 text-xs font-black text-slate-900">
-                  <td className="py-3 px-2.5 text-center">#</td>
-                  <td colSpan={4} className="py-3 px-3 uppercase tracking-wider">
+                  <td className="py-3 px-2 text-center">#</td>
+                  <td colSpan={4} className="py-3 px-2 uppercase tracking-wider">
                     Payment Collection Totals ({readyPayments.length} ready)
                   </td>
-                  <td className="py-3 px-2 text-right font-mono text-sm text-emerald-700">
+                  <td className="py-3 px-2 text-right font-mono text-sm text-emerald-700 whitespace-nowrap">
                     ₹{formatINR(summary.totalCollectionPaid)}
                   </td>
                   <td colSpan={3}></td>
