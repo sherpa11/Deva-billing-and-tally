@@ -19,7 +19,7 @@ import PaymentModal from '../components/PaymentModal';
 import BuyerBillingModal from '../components/BuyerBillingModal';
 import BuyerPrintModal from '../components/BuyerPrintModal';
 
-const Buyers = ({ onSelectBuyer }) => {
+const Buyers = ({ onSelectBuyer, refreshKey = 0 }) => {
   const [buyers, setBuyers] = useState([]);
   const [search, setSearch] = useState('');
   const [filterType, setFilterType] = useState('ALL'); // ALL, DUE, ADVANCE, ZERO
@@ -51,7 +51,7 @@ const Buyers = ({ onSelectBuyer }) => {
       fetchBuyers(search);
     }, search ? 250 : 0);
     return () => clearTimeout(handler);
-  }, [search]);
+  }, [search, refreshKey]);
 
   const fetchBuyers = async (query = search) => {
     if (buyers.length === 0) setLoading(true);

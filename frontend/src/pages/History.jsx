@@ -6,7 +6,7 @@ import BuyerPrintModal from '../components/BuyerPrintModal';
 import SupplierPrintModal from '../components/SupplierPrintModal';
 import { formatTime as formatTimeIST, formatDate } from '../utils/dateUtils';
 
-const History = ({ selectedDate }) => {
+const History = ({ selectedDate, refreshKey = 0 }) => {
   const { isAdmin } = useAuth();
   const [activeTab, setActiveTab] = useState('SALES'); // SALES, PAYMENTS, PURCHASES
   const [date, setDate] = useState(selectedDate || new Date().toISOString().split('T')[0]);
@@ -21,7 +21,7 @@ const History = ({ selectedDate }) => {
 
   useEffect(() => {
     fetchHistoryData();
-  }, [date]);
+  }, [date, refreshKey]);
 
   const fetchHistoryData = async () => {
     if (sales.length === 0 && payments.length === 0 && purchases.length === 0) setLoading(true);

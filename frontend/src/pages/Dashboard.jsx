@@ -10,7 +10,8 @@ import {
   Printer, 
   Trash2,
   Receipt,
-  Truck
+  Truck,
+  ClipboardList
 } from 'lucide-react';
 
 import BuyerBillingModal from '../components/BuyerBillingModal';
@@ -21,7 +22,7 @@ import BuyerPrintModal from '../components/BuyerPrintModal';
 import SupplierPrintModal from '../components/SupplierPrintModal';
 import { formatTime as formatTimeIST, formatDate as formatDateUtil } from '../utils/dateUtils';
 
-const Dashboard = ({ selectedDate }) => {
+const Dashboard = ({ selectedDate, onOpenQuickEntry, refreshKey = 0 }) => {
   const { isAdmin } = useAuth();
   const [stats, setStats] = useState(null);
   const [recentTransactions, setRecentTransactions] = useState([]);
@@ -40,7 +41,7 @@ const Dashboard = ({ selectedDate }) => {
 
   useEffect(() => {
     fetchDashboardData();
-  }, [selectedDate]);
+  }, [selectedDate, refreshKey]);
 
   const fetchDashboardData = async (forceSpinner = false) => {
     if (forceSpinner || !stats) {
@@ -124,6 +125,16 @@ const Dashboard = ({ selectedDate }) => {
 
         {/* Action Buttons: 2x2 on Mobile, Inline on Desktop/Laptop */}
         <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
+          {onOpenQuickEntry && (
+            <button
+              onClick={onOpenQuickEntry}
+              className="col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 h-8 sm:h-8.5 px-3 bg-[#0F172A] hover:bg-slate-800 text-white rounded-lg text-xs font-semibold shadow-xs transition-all whitespace-nowrap active:scale-[0.98]"
+            >
+              <ClipboardList className="w-3.5 h-3.5 text-amber-400" />
+              <span>Quick Daily Entry</span>
+            </button>
+          )}
+
           <button
             onClick={() => setShowBuyerBillModal(true)}
             className="flex items-center justify-center gap-1.5 h-8 sm:h-8.5 px-3 bg-forest-600 hover:bg-forest-700 text-white rounded-lg text-xs font-semibold shadow-xs transition-all whitespace-nowrap active:scale-[0.98]"

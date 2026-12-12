@@ -106,6 +106,11 @@ const transactionSchema = new mongoose.Schema({
   createdBy: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User'
+  },
+  batchId: {
+    type: String,
+    default: undefined,
+    index: true
   }
 }, {
   timestamps: true

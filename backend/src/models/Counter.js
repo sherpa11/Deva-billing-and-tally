@@ -16,7 +16,18 @@ const getNextSequenceValue = async (sequenceName) => {
   return sequenceDocument.seq;
 };
 
+const getNextSequenceRange = async (sequenceName, count) => {
+  if (!count || count <= 0) return null;
+  const sequenceDocument = await Counter.findOneAndUpdate(
+    { id: sequenceName },
+    { $inc: { seq: count } },
+    { new: true, upsert: true }
+  );
+  return sequenceDocument.seq - count + 1;
+};
+
 module.exports = {
   Counter,
-  getNextSequenceValue
+  getNextSequenceValue,
+  getNextSequenceRange
 };

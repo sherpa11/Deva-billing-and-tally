@@ -15,6 +15,7 @@ const Outlay = lazy(() => import('./pages/Outlay'));
 const History = lazy(() => import('./pages/History'));
 const Reports = lazy(() => import('./pages/Reports'));
 const Settings = lazy(() => import('./pages/Settings'));
+const QuickDailyEntry = lazy(() => import('./pages/QuickDailyEntry'));
 
 const PageFallback = () => (
   <div className="flex flex-col items-center justify-center py-24 text-forest-700">
@@ -25,13 +26,32 @@ const PageFallback = () => (
 
 const MainLayout = () => {
   const { user, loading, isAdmin } = useAuth();
-  const [activeTab, setActiveTab] = useState('dashboard');
+  const [activeTab, setActiveTabState] = useState(() =>
+    typeof window !== 'undefined' && window.location.pathname === '/quick-entry'
+      ? 'quick-entry'
+      : 'dashboard'
+  );
   const [selectedBuyerId, setSelectedBuyerId] = useState(null);
   const [selectedSupplierId, setSelectedSupplierId] = useState(null);
   const [selectedDate, setSelectedDate] = useState(() => new Date().toISOString().split('T')[0]);
+  const [dashboardRefreshKey, setDashboardRefreshKey] = useState(0);
+
+  const setActiveTab = (tab) => {
+    setActiveTabState(tab);
+    if (typeof window !== 'undefined' && window.history?.replaceState) {
+      const targetPath = tab === 'quick-entry' ? '/quick-entry' : '/';
+      if (window.location.pathname !== targetPath) {
+        window.history.replaceState(null, '', targetPath);
+      }
+    }
+  };
 
   // Keep-alive cache for visited top-level tabs for instant 0ms switching
-  const [visitedTabs, setVisitedTabs] = useState(() => new Set(['dashboard']));
+  const [visitedTabs, setVisitedTabs] = useState(() => new Set([
+    typeof window !== 'undefined' && window.location.pathname === '/quick-entry'
+      ? 'quick-entry'
+      : 'dashboard'
+  ]));
 
   useEffect(() => {
     if (activeTab && activeTab !== 'buyer-detail' && activeTab !== 'supplier-detail') {
@@ -102,14 +122,31 @@ const MainLayout = () => {
           {/* 1. Dashboard Tab (Instant Keep-Alive) */}
           {visitedTabs.has('dashboard') && (
             <div style={{ display: activeTab === 'dashboard' ? 'block' : 'none' }}>
-              <Dashboard selectedDate={selectedDate} />
+              <Dashboard
+                selectedDate={selectedDate}
+                onOpenQuickEntry={() => setActiveTab('quick-entry')}
+                refreshKey={dashboardRefreshKey}
+              />
+            </div>
+          )}
+
+          {/* 1b. Quick Daily Entry (Bulk Bills & Payments) */}
+          {visitedTabs.has('quick-entry') && (
+            <div style={{ display: activeTab === 'quick-entry' ? 'block' : 'none' }}>
+              <QuickDailyEntry
+                selectedDate={selectedDate}
+                setSelectedDate={setSelectedDate}
+                isActive={activeTab === 'quick-entry'}
+                onBack={() => setActiveTab('dashboard')}
+                onSaved={() => setDashboardRefreshKey((k) => k + 1)}
+              />
             </div>
           )}
 
           {/* 2. Buyers Tab (Instant Keep-Alive) */}
           {visitedTabs.has('buyers') && (
             <div style={{ display: activeTab === 'buyers' ? 'block' : 'none' }}>
-              <Buyers onSelectBuyer={handleSelectBuyer} />
+              <Buyers onSelectBuyer={handleSelectBuyer} refreshKey={dashboardRefreshKey} />
             </div>
           )}
 
@@ -143,7 +180,7 @@ const MainLayout = () => {
           {/* 5. History (Instant Keep-Alive) */}
           {visitedTabs.has('history') && (
             <div style={{ display: activeTab === 'history' ? 'block' : 'none' }}>
-              <History selectedDate={selectedDate} />
+              <History selectedDate={selectedDate} refreshKey={dashboardRefreshKey} />
             </div>
           )}
 

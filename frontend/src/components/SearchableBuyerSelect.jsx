@@ -6,14 +6,17 @@ const SearchableBuyerSelect = ({
   value,
   onChange,
   onBuyerSelected,
+  buyers: propBuyers = null,
   placeholder = 'Select Buyer / Customer...',
   className = '',
   disabled = false,
+  compact = false,
   autoFocus = false
 }) => {
+  const isLocalMode = Array.isArray(propBuyers);
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
-  const [buyers, setBuyers] = useState([]);
+  const [fetchedBuyers, setFetchedBuyers] = useState([]);
   const [loading, setLoading] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState(0);
 
@@ -21,17 +24,19 @@ const SearchableBuyerSelect = ({
   const searchInputRef = useRef(null);
   const listRef = useRef(null);
 
-  // Initial fetch of active buyers (cached locally)
+  // Initial fetch of active buyers only when local buyers array is not provided
   useEffect(() => {
-    fetchBuyers('');
-  }, []);
+    if (!isLocalMode) {
+      fetchBuyers('');
+    }
+  }, [isLocalMode]);
 
   const fetchBuyers = async (query = '') => {
     try {
       setLoading(true);
       const res = await api.get(`/buyers?status=active&autocomplete=true&search=${encodeURIComponent(query)}`);
       if (res.data.success) {
-        setBuyers(res.data.buyers || []);
+        setFetchedBuyers(res.data.buyers || []);
       }
     } catch (err) {
       console.error('Failed to search buyers:', err);
@@ -40,15 +45,29 @@ const SearchableBuyerSelect = ({
     }
   };
 
-  // Debounced server search when typing
+  // Debounced server search when typing (server mode only)
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || isLocalMode) return;
     const timer = setTimeout(() => {
       fetchBuyers(searchTerm.trim());
       setHighlightedIndex(0);
     }, 180);
     return () => clearTimeout(timer);
-  }, [searchTerm, isOpen]);
+  }, [searchTerm, isOpen, isLocalMode]);
+
+  // Fast in-memory filtering when preloaded buyers prop is provided
+  const buyers = useMemo(() => {
+    if (!isLocalMode) return fetchedBuyers;
+    const q = searchTerm.trim().toLowerCase();
+    if (!q) return propBuyers;
+    return propBuyers.filter((b) => {
+      const nameMatch = (b.name || '').toLowerCase().includes(q);
+      const phoneMatch = (b.phone || '').toLowerCase().includes(q);
+      const codeMatch = (b.buyerCode || '').toLowerCase().includes(q);
+      const addrMatch = (b.address || '').toLowerCase().includes(q);
+      return nameMatch || phoneMatch || codeMatch || addrMatch;
+    });
+  }, [isLocalMode, fetchedBuyers, propBuyers, searchTerm]);
 
   // Handle clicking outside
   useEffect(() => {
@@ -79,22 +98,23 @@ const SearchableBuyerSelect = ({
   }, [isOpen]);
 
   const selectedBuyer = useMemo(() => {
-    return buyers.find((b) => b._id === value) || null;
-  }, [buyers, value]);
+    const source = isLocalMode ? propBuyers : fetchedBuyers;
+    return source.find((b) => b._id === value) || null;
+  }, [isLocalMode, propBuyers, fetchedBuyers, value]);
 
-  // If selectedBuyer not in current search list, fetch it directly
+  // If selectedBuyer not in current search list (server mode), fetch it directly
   useEffect(() => {
-    if (value && !selectedBuyer) {
+    if (!isLocalMode && value && !selectedBuyer) {
       api.get(`/buyers/${value}`).then((res) => {
         if (res.data.success && res.data.buyer) {
-          setBuyers((prev) => {
+          setFetchedBuyers((prev) => {
             if (prev.some((b) => b._id === res.data.buyer._id)) return prev;
             return [res.data.buyer, ...prev];
           });
         }
       }).catch(() => {});
     }
-  }, [value, selectedBuyer]);
+  }, [isLocalMode, value, selectedBuyer]);
 
   const handleSelect = (buyer) => {
     onChange(buyer._id);
@@ -148,20 +168,20 @@ const SearchableBuyerSelect = ({
         disabled={disabled}
         onClick={() => !disabled && setIsOpen(!isOpen)}
         onKeyDown={handleKeyDown}
-        className={`w-full h-11 text-left px-3.5 py-2 rounded-xl border flex items-center justify-between transition-all bg-white font-sans ${
+        className={`w-full ${compact ? 'h-9 px-2.5 py-1.5 rounded-lg' : 'h-11 px-3.5 py-2 rounded-xl'} text-left border flex items-center justify-between transition-all bg-white font-sans ${
           isOpen
             ? 'border-forest-600 ring-2 ring-forest-600/20 shadow-xs'
             : 'border-slate-300 hover:border-slate-400'
         } ${disabled ? 'bg-slate-100 cursor-not-allowed text-slate-400' : 'cursor-pointer'}`}
       >
         <div className="flex items-center gap-2 min-w-0 flex-1">
-          <User className="w-4 h-4 text-slate-400 shrink-0" />
+          <User className={`${compact ? 'w-3.5 h-3.5' : 'w-4 h-4'} text-slate-400 shrink-0`} />
           {selectedBuyer ? (
             <div className="flex items-center gap-2 truncate">
-              <span className="font-bold text-slate-900 text-sm font-tamil truncate">
+              <span className={`font-bold text-slate-900 ${compact ? 'text-xs' : 'text-sm'} font-tamil truncate`}>
                 {selectedBuyer.name}
               </span>
-              {selectedBuyer.phone && (
+              {!compact && selectedBuyer.phone && (
                 <span className="text-xs text-slate-500 font-mono truncate hidden xs:inline">
                   ({selectedBuyer.phone})
                 </span>
@@ -182,7 +202,7 @@ const SearchableBuyerSelect = ({
               )}
             </div>
           ) : (
-            <span className="text-sm text-slate-400 font-medium truncate">{placeholder}</span>
+            <span className={`${compact ? 'text-xs' : 'text-sm'} text-slate-400 font-medium truncate`}>{placeholder}</span>
           )}
         </div>
 

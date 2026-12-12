@@ -20,14 +20,16 @@ exports.getBuyers = async (req, res, next) => {
       ];
     }
 
-    // Fast path for autocomplete / search dropdowns
-    if (req.query.autocomplete === 'true') {
-      const limit = Math.min(Number(req.query.limit) || 40, 100);
-      const buyers = await Buyer.find(query)
+    // Fast path for autocomplete / search dropdowns (pass dropdown=true to load all matching active buyers)
+    if (req.query.dropdown === 'true' || req.query.autocomplete === 'true') {
+      const q = Buyer.find(query)
         .select('name phone buyerCode address currentBalance isActive')
-        .sort({ name: 1 })
-        .limit(limit)
-        .lean();
+        .sort({ name: 1 });
+      if (req.query.dropdown !== 'true') {
+        const limit = Math.min(Number(req.query.limit) || 40, 100);
+        q.limit(limit);
+      }
+      const buyers = await q.lean();
       return res.json({
         success: true,
         count: buyers.length,
